@@ -6,5 +6,5 @@ __pycache__/
 data/
 figures/
 results/
-report/main.pdf
+report/*.pdf
 slurm-*.out
