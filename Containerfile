@@ -3,7 +3,7 @@
 # busybox -> alpine -> debian (if gcc needed) -> ubuntu (for gpu / cuda drivers)
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
-ARG TYPST_VERSION=v0.13.1
+ARG TYPST_VERSION=v0.15.1
 
 # Get dependencies: typst and cargo
 RUN apt-get update \

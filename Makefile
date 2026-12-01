@@ -12,7 +12,7 @@
 # make all CONFIG=config.hpc.yaml -> same, all plates (what the Slurm job runs)
 CONFIG ?= config.yaml
 
-all: report/main.pdf
+all: report/main.pdf report/slides.pdf
 
 data/dataset.db: src/mseml/etl.py schema.sql $(CONFIG)
 	uv run python -m mseml.etl $(CONFIG) $@
@@ -22,3 +22,6 @@ results/results.json: data/dataset.db src/mseml/analysis.py $(CONFIG)
 
 report/main.pdf: results/results.json report/main.typ report/refs.bib
 	typst compile --root . report/main.typ $@
+
+report/slides.pdf: results/results.json report/slides.typ
+	typst compile --root . report/slides.typ $@

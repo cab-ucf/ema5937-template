@@ -11,6 +11,7 @@ just  →  podman  →  make  →  uv run mseml.etl → mseml.analysis  →  typ
 | `src/mseml/etl.py`      | Downloads SDSS plates (slowly - no ddos), writes parquets (zstd), shares over irohds, loads `data/dataset.db` |
 | `src/mseml/analysis.py` | PCA, LDA, SVC, MLP, Balmer lines -> `figures/*.png` & `results/results.json` |
 | `report/main.typ`       | Idempotent Typst pdf |
+| `report/slides.typ`     | Final-talk slides (touying), same numbers & figures |
 
 ```bash
 just                              # containerized build of report/main.pdf
